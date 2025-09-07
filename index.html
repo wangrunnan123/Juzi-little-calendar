@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>交互式小日历</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="calendar-container">
+            <div class="calendar-header">
+                <h2 id="month-year">2023年12月</h2>
+            </div>
+            <div class="weekdays">
+                <div>周日</div>
+                <div>周一</div>
+                <div>周二</div>
+                <div>周三</div>
+                <div>周四</div>
+                <div>周五</div>
+                <div>周六</div>
+            </div>
+            <div class="days" id="calendar-days">
+                <!-- 日历日期将通过JavaScript动态生成 -->
+            </div>
+        </div>
+        
+        <div class="color-legend-container">
+            <div id="color-legend-list">
+                <!-- 颜色图例将通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 日程添加/编辑模态框 -->
+    <div id="event-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3 id="modal-title">添加日程</h3>
+            <form id="event-form">
+                <input type="hidden" id="event-id">
+                <input type="hidden" id="event-date">
+                
+                <div class="form-group">
+                    <label for="event-text">日程内容:</label>
+                    <input type="text" id="event-text" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>颜色:</label>
+                    <div class="color-picker">
+                        <!-- Tailwind 颜色表 -->
+                        <div class="color-grid">
+                            <!-- 红色系 -->
+                            <div class="color-option" data-color="#ef4444" style="background-color: #ef4444;"></div>
+                            <div class="color-option" data-color="#f87171" style="background-color: #f87171;"></div>
+                            <div class="color-option" data-color="#fca5a5" style="background-color: #fca5a5;"></div>
+                            <div class="color-option" data-color="#fecaca" style="background-color: #fecaca;"></div>
+                            
+                            <!-- 橙色系 -->
+                            <div class="color-option" data-color="#f97316" style="background-color: #f97316;"></div>
+                            <div class="color-option" data-color="#fb923c" style="background-color: #fb923c;"></div>
+                            <div class="color-option" data-color="#fdba74" style="background-color: #fdba74;"></div>
+                            <div class="color-option" data-color="#fed7aa" style="background-color: #fed7aa;"></div>
+                            
+                            <!-- 黄色系 -->
+                            <div class="color-option" data-color="#eab308" style="background-color: #eab308;"></div>
+                            <div class="color-option" data-color="#facc15" style="background-color: #facc15;"></div>
+                            <div class="color-option" data-color="#fde047" style="background-color: #fde047;"></div>
+                            <div class="color-option" data-color="#fef08a" style="background-color: #fef08a;"></div>
+                            
+                            <!-- 绿色系 -->
+                            <div class="color-option" data-color="#16a34a" style="background-color: #16a34a;"></div>
+                            <div class="color-option" data-color="#4ade80" style="background-color: #4ade80;"></div>
+                            <div class="color-option" data-color="#86efac" style="background-color: #86efac;"></div>
+                            <div class="color-option" data-color="#bbf7d0" style="background-color: #bbf7d0;"></div>
+                            
+                            <!-- 蓝色系 -->
+                            <div class="color-option" data-color="#2563eb" style="background-color: #2563eb;"></div>
+                            <div class="color-option" data-color="#60a5fa" style="background-color: #60a5fa;"></div>
+                            <div class="color-option" data-color="#93c5fd" style="background-color: #93c5fd;"></div>
+                            <div class="color-option" data-color="#bfdbfe" style="background-color: #bfdbfe;"></div>
+                            
+                            <!-- 紫色系 -->
+                            <div class="color-option" data-color="#9333ea" style="background-color: #9333ea;"></div>
+                            <div class="color-option" data-color="#a855f7" style="background-color: #a855f7;"></div>
+                            <div class="color-option" data-color="#c084fc" style="background-color: #c084fc;"></div>
+                            <div class="color-option" data-color="#d8b4fe" style="background-color: #d8b4fe;"></div>
+                            
+                            <!-- 粉色系 -->
+                            <div class="color-option" data-color="#db2777" style="background-color: #db2777;"></div>
+                            <div class="color-option" data-color="#ec4899" style="background-color: #ec4899;"></div>
+                            <div class="color-option" data-color="#f472b6" style="background-color: #f472b6;"></div>
+                            <div class="color-option" data-color="#f9a8d4" style="background-color: #f9a8d4;"></div>
+                            
+                            <!-- 灰色系 -->
+                            <div class="color-option" data-color="#525252" style="background-color: #525252;"></div>
+                            <div class="color-option" data-color="#737373" style="background-color: #737373;"></div>
+                            <div class="color-option" data-color="#a3a3a3" style="background-color: #a3a3a3;"></div>
+                            <div class="color-option" data-color="#e5e5e5" style="background-color: #e5e5e5; border: 1px solid #ddd;"></div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="event-color" value="#4CAF50">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" id="save-button">保存</button>
+                    <button type="button" id="delete-button" style="display: none;">删除</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
